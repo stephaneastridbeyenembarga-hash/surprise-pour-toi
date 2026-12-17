@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "romantic_proposal": {
+      "config": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email === 'stephaneastridbeyenembarga@gmail.com' && auth.token.email_verified === true"
+      },
+      "live_progress": {
+        ".read": "auth != null && auth.token.email === 'stephaneastridbeyenembarga@gmail.com' && auth.token.email_verified === true",
+        ".write": true,
+        ".validate": "newData.hasChildren(['statusText', 'currentStep', 'totalNoClicks', 'completed', 'updatedAt']) && newData.child('statusText').isString() && newData.child('statusText').val().length <= 220 && newData.child('currentStep').isString() && newData.child('currentStep').val().length <= 80 && newData.child('totalNoClicks').isNumber() && newData.child('totalNoClicks').val() <= 10000 && newData.child('completed').isBoolean() && newData.child('history').numChildren() <= 15 && newData.child('updatedAt').isString() && newData.child('updatedAt').val().length <= 40",
+        "history": {
+          "$entry": {
+            ".validate": "newData.hasChildren(['step', 'question', 'answer', 'noAttempts', 'time']) && newData.child('step').isNumber() && newData.child('step').val() >= 1 && newData.child('step').val() <= 15 && newData.child('question').isString() && newData.child('question').val().length <= 300 && newData.child('answer').isString() && newData.child('answer').val().length <= 50 && newData.child('noAttempts').isNumber() && newData.child('noAttempts').val() >= 0 && newData.child('noAttempts').val() <= 5 && newData.child('time').isString() && newData.child('time').val().length <= 30"
+          }
+        }
+      }
+    }
+  }
+}
